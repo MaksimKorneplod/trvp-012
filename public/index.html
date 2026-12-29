@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Распределение клиентов</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav>
+      <button id="assignment" class="active">Менеджеры и клиенты</button>
+      <button id="profiles">Профили обслуживания</button>
+    </nav>
+    <div class="heading"><h1>Распределение клиентов</h1><button class="primary" id="create"></button></div>
+    <p id="error" role="alert" hidden></p>
+    <div id="board">
+      <aside>
+        <div class="panel-top">
+          <h2>Менеджеры</h2>
+          <label><input id="query" type="search" aria-label="Поиск менеджера" placeholder="Поиск по ФИО или профилю"></label>
+        </div>
+        <div id="list"></div>
+      </aside>
+      <section id="detail"></section>
+    </div>
+    <section id="catalog" hidden></section>
+  </main>
+  <template id="profile-form">
+    <label>Название профиля
+      <input name="name" required maxlength="80" placeholder="Например, Факторинг">
+    </label>
+  </template>
+
+  <template id="manager-form">
+    <label>ФИО
+      <input name="full_name" required maxlength="100" placeholder="Фамилия Имя Отчество">
+    </label>
+    <label>Профиль обслуживания
+      <select name="profile_id" required></select>
+    </label>
+  </template>
+
+  <template id="client-form">
+    <div class="pair">
+      <label>Оргформа
+        <input name="legal_form" required maxlength="30" value="ООО">
+      </label>
+      <label>Наименование
+        <input name="name" required maxlength="100" placeholder="Название без кавычек">
+      </label>
+    </div>
+    <label>Профиль обслуживания
+      <select name="profile_id" required></select>
+    </label>
+    <label>Менеджер
+      <select name="manager_id" required></select>
+    </label>
+  </template>
+
+  <template id="move-form">
+    <label>Менеджер
+      <select name="manager_id" required></select>
+    </label>
+  </template>
+
+  <dialog id="modal" aria-labelledby="modal-heading">
+    <form id="form">
+      <div class="dialog-head"><h2 id="modal-heading"></h2><button type="button" id="close" aria-label="Закрыть">×</button></div>
+      <small id="record-id"></small>
+      <p id="description" hidden></p>
+      <div id="fields"></div>
+      <div id="warning" role="alert" hidden></div>
+      <div class="actions"><button type="button" id="cancel">Отмена</button><button class="primary" id="submit"></button></div>
+    </form>
+  </dialog>
+
+</body>
+</html>
